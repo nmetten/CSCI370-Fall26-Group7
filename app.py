@@ -6,7 +6,11 @@ import pandas as pd
 # Establishes connection to database
 def get_connection():
     return psycopg.connect(
-        # Redacted
+        host=os.getenv("DB_HOST", "localhost"),
+        port=os.getenv("DB_PORT", "5432"),
+        dbname=os.getenv("DB_NAME", "course_db"),
+        user=os.getenv("DB_USER", "course_user"),
+        password=os.getenv("DB_PASSWORD", "course_password")
     )
 
 
